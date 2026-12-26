@@ -1,5 +1,4 @@
 var builder = WebApplication.CreateBuilder(args);
-
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
@@ -19,7 +18,7 @@ var summaries = new[]
     "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
 };
 
-app.MapGet("/weatherforecast", () =>
+app.MapGet("/api/weatherforecast", () =>
 {
     var forecast =  Enumerable.Range(1, 5).Select(index =>
         new WeatherForecast
@@ -33,9 +32,27 @@ app.MapGet("/weatherforecast", () =>
 })
 .WithName("GetWeatherForecast");
 
+
+// test making my own endpoint
+app.MapGet("/api/games", () => {
+    var games = new[] {
+        new GameItem("023b4", "God of War", 12),
+        new GameItem("1234c", "Celeste", 5),
+        new GameItem("29345", "Half Life 3", 0)
+    };
+    return Results.Ok(games);
+});
+
 app.Run();
 
+
+// Declarations
 record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
 {
     public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
+}
+
+record GameItem(string Id, string Title, int AmountStocked)
+{
+    //stuff goes here
 }

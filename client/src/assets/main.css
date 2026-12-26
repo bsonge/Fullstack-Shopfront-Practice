@@ -7,17 +7,37 @@
   font-weight: normal;
 }
 
-a,
-.green {
+.primary-color-1 {
   text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
+  color: rgb(0, 31, 168);
+  transition: 0.4s;
+  padding: 3px;
+}
+
+a,
+.primary-color-2 {
+  text-decoration: none;
+  color: rgb(17, 57, 233);
+  transition: 0.4s;
+  padding: 3px;
+}
+
+.secondary-color-1 {
+  text-decoration: none;
+  color: rgb(255, 75, 4);
   transition: 0.4s;
   padding: 3px;
 }
 
 @media (hover: hover) {
   a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
+    /* background-color: hsla(27, 100%, 50%, 0.452); */
+    text-decoration: underline;
+  }
+  .nav-menu a:hover {
+    background-color: hwb(193 90% 1% / 0.404);
+    text-decoration: underline;
+    
   }
 }
 

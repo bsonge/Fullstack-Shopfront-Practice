@@ -12,6 +12,19 @@ export default defineConfig({
     vueJsx(),
     vueDevTools(),
   ],
+  server: {
+    watch: {
+      usePolling: true,
+      interval: 100
+    },
+    proxy: {
+      '/api': {
+        target: 'http://localhost:5241', //.net endpoint in launchsettings.json
+        changeOrigin: true,
+        secure: false
+      }
+    }
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
