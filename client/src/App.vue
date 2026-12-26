@@ -1,18 +1,37 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
+import { ref, onMounted } from 'vue'
 import HelloWorld from './components/HelloWorld.vue'
+
+const games = ref([]);
+const weather = ref([]);
+const loading = ref(true);
+
+onMounted(async () => {
+  try {
+    const response = await fetch('/api/weatherforecast');
+    weather.value = await response.json();
+    const responseGames = await fetch('/api/games');
+    games.value = await responseGames.json();
+  } catch (e) {
+    console.error('Failed to fetch API: ', error)
+  } finally {
+    loading.value = false;
+  }
+})
 </script>
 
 <template>
   <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
+    <img alt="WD logo" class="logo" src="@/assets/wdlogo.svg" width="125" height="125" />
 
     <div class="wrapper">
-      <HelloWorld msg="You did it!" />
+      <HelloWorld msg="Hello World!" />
 
-      <nav>
+      <nav class="nav-menu">
         <RouterLink to="/">Home</RouterLink>
         <RouterLink to="/about">About</RouterLink>
+        <RouterLink to="/storefront">Storefront</RouterLink>
       </nav>
     </div>
   </header>

@@ -88,11 +88,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/mnt/y/_dev/Fullstack-Shopfront-Practice/Server/Server.csproj",
+      "projectUniqueName": "/mnt/y/_DEV/Fullstack-Shopfront-Practice/Server/Server.csproj",
       "projectName": "Server",
-      "projectPath": "/mnt/y/_dev/Fullstack-Shopfront-Practice/Server/Server.csproj",
+      "projectPath": "/mnt/y/_DEV/Fullstack-Shopfront-Practice/Server/Server.csproj",
       "packagesPath": "/home/bsonge/.nuget/packages/",
-      "outputPath": "/mnt/y/_dev/Fullstack-Shopfront-Practice/Server/obj/",
+      "outputPath": "/mnt/y/_DEV/Fullstack-Shopfront-Practice/Server/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/bsonge/.nuget/NuGet/NuGet.Config"
