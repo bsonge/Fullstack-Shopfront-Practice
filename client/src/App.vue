@@ -14,7 +14,7 @@ onMounted(async () => {
     const responseGames = await fetch('/api/games');
     games.value = await responseGames.json();
   } catch (e) {
-    console.error('Failed to fetch API: ', error)
+    console.error('Failed to fetch API: ', e)
   } finally {
     loading.value = false;
   }
