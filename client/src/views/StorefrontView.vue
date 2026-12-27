@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import FancyTable from '@/components/FancyTable/FancyTable.vue';
 
+
+
 </script>
 
 <template>
@@ -9,6 +11,7 @@ import FancyTable from '@/components/FancyTable/FancyTable.vue';
     <p>Find storefront items here!</p>
 
     <FancyTable />
+
     
   </div>
 </template>
