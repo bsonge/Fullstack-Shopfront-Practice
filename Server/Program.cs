@@ -36,9 +36,9 @@ app.MapGet("/api/weatherforecast", () =>
 // test making my own endpoint
 app.MapGet("/api/games", () => {
     var games = new[] {
-        new GameItem("023b4", "God of War", 12),
-        new GameItem("1234c", "Celeste", 5),
-        new GameItem("29345", "Half Life 3", 0)
+        new GameItem("023b4", "God of War", 12, 50.00m),
+        new GameItem("1234c", "Celeste", 5, 19.99m),
+        new GameItem("29345", "Half Life 3", 0, 42.00m)
     };
     return Results.Ok(games);
 });
@@ -52,7 +52,7 @@ record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
     public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
 }
 
-record GameItem(string Id, string Title, int AmountStocked)
+record GameItem(string Id, string Title, int AmountStocked, decimal Price)
 {
     //stuff goes here
 }
